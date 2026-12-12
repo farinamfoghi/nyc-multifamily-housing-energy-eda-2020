@@ -16,8 +16,26 @@ Three properties accounted for **50.6% of the combined annual site energy** of t
 
 ## Reproduce
 
-From the repository root, install the notebook dependencies with `python -m pip install -r requirements.txt`. Open `energy_eda_2020.ipynb` in Jupyter and run all cells. For rendered results without re-running, use the Kaggle link above.
+The repository includes the CSV used in the analysis, so you do not need a Kaggle account to rerun it locally. From a fresh clone, run:
+
+```bash
+git clone https://github.com/farinamfoghi/nyc-multifamily-housing-energy-eda-2020.git
+cd nyc-multifamily-housing-energy-eda-2020
+python -m venv .venv
+# macOS / Linux
+source .venv/bin/activate
+# On Windows PowerShell, use: .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt nbconvert
+jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=180 --output energy_eda_2020.executed.ipynb energy_eda_2020.ipynb
+```
+
+This writes a separate executed notebook without overwriting the source. You can also open the source in Jupyter and run all cells. Expected checks: 28,067 input rows, 15,649 eligible records, 20 shortlisted properties, and a 50.6% energy share for the three largest energy users in that shortlist. See Kaggle for the rendered charts.
 
 ## Data
 
 `data/energy_2020.csv` is the 11-column analytical extract of the publicly disclosed NYC Local Law 84 calendar-year 2020 benchmarking records. See the [CUNY Building Performance Lab source archive](https://cunybpl.org/data-for-codes/), the [NYC Department of Buildings disclosure page](https://www.nyc.gov/site/buildings/codes/energy-and-water-data.page), and the [matching Kaggle input](https://www.kaggle.com/datasets/farinamfoghi/energy-2020), which may be private to Kaggle visitors. Some property records cover multiple buildings. The IDs are identifiers in this extract; they are not verified as City or EPA Portfolio Manager IDs and should not be used to identify buildings or addresses. The [City’s calendar-year 2020 disclosure](https://data.cityofnewyork.us/d/usc3-8zwd) is a separate reference, not a drop-in replacement for this extract.
+
+## Code and data terms
+
+- **Notebook and project materials:** this repository does not currently declare a GitHub license. Public access alone does not grant additional reuse rights. Check the license shown on the Kaggle notebook for that hosted copy.
+- **Data:** the CSV is a derived CUNY/NYC benchmarking extract, not original project code. The CUNY archive does not list a separate license for this exact extract. Consult the [CUNY archive](https://cunybpl.org/data-for-codes/) and the [NYC Open Data terms](https://www.nyc.gov/html/datamine/html/data/terms.html) for the applicable source information before redistributing it. No repository code license is claimed for the CSV.
